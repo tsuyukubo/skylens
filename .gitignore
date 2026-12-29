@@ -1,0 +1,14 @@
+# Sky's The Limit 2026 GRID starter data: proprietary, must never be committed
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb
+# Local data working copies
+data/raw/
+__pycache__/
+node_modules/
+
+# Full aggregates (178MB) stay local; shipped data/aggregates.js is pruned (min_bin_count=3)
+data/aggregates.json

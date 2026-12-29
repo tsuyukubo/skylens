@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyLens — Tendency-to-Anti-Strat Scout</title>
+<meta name="description" content="Turn opponent utility and Operator tendencies into evidence-backed anti-strat calls for VALORANT and Game Changers coaches.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><i data-lucide="radar"></i><div><strong>SkyLens</strong><span>Tendency → Anti-Strat Scout</span></div></div>
+  <div class="top-actions">
+    <span class="badge" id="dataBadge"></span>
+    <button id="briefBtn" class="btn primary"><i data-lucide="clipboard-list"></i>Coach brief</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Read the setup before the round starts.</h1>
+    <p>SkyLens turns opponent utility placements and Operator holds into tendency cards a coach can read in seconds — every claim carries its sample size, and every tendency ships with a concrete anti-strat call.</p>
+  </section>
+
+  <section class="controls card" aria-label="Filters">
+    <label>Team<select id="fTeam"></select></label>
+    <label>Map<select id="fMap"></select></label>
+    <label>Side<select id="fSide"><option value="defense">Defense</option><option value="attack">Attack</option><option value="">Both</option></select></label>
+    <label>Focus<select id="fKind"><option value="">Utility + Operator</option><option value="utility">Utility only</option><option value="operator">Operator only</option></select></label>
+    <label>Round window<select id="fWindow"><option value="">All windows</option><option value="early">0–20s</option><option value="mid">20–40s</option><option value="late">40s+</option></select></label>
+  </section>
+
+  <section class="kpis" id="kpis" aria-label="Sample summary"></section>
+
+  <div class="layout">
+    <section class="card map-card">
+      <div class="card-head"><h2><i data-lucide="map"></i><span id="mapTitle">Tendency heatmap</span></h2><span class="hint">Darker = more frequent · click a cell</span></div>
+      <div class="map-wrap">
+        <svg id="mapSvg" viewBox="0 0 640 480" role="img" aria-label="Schematic map heatmap"></svg>
+        <div class="map-legend"><span>low</span><div class="gradient"></div><span>high</span></div>
+      </div>
+      <p class="cell-readout" id="cellReadout">Select a cell to inspect its share of the sample.</p>
+      <div class="windows" id="windows" aria-label="Round window breakdown"></div>
+    </section>
+
+    <section class="cards-col">
+      <div class="card-head standalone"><h2><i data-lucide="crosshair"></i>Top tendencies &amp; anti-strat calls</h2></div>
+      <div id="cards"></div>
+    </section>
+  </div>
+
+  <section class="card method">
+    <h2><i data-lucide="flask-conical"></i>How to read this</h2>
+    <div class="method-grid">
+      <div><strong>Evidence first</strong><p>Each card shows k/n, a 95% Wilson interval and a confidence label. Small samples are downgraded automatically so a coach never over-trusts noise.</p></div>
+      <div><strong>Predictability index</strong><p>Share of setups concentrated in the hottest spots, scaled 0–100. High means the opponent repeats the same spots — and can be pre-cleared. Run it on Cloud9 itself for self-scouting.</p></div>
+      <div><strong>Anti-strat, not just charts</strong><p>Every tendency is converted into a call: what utility to budget, which window to act in, and how to trade. Export the one-page coach brief before the match.</p></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="briefDialog">
+  <div class="dialog-head"><h2>Coach brief</h2><button class="icon-btn" id="briefClose" aria-label="Close"><i data-lucide="x"></i></button></div>
+  <textarea id="briefText" rows="18" readonly></textarea>
+  <div class="dialog-actions"><button class="btn" id="briefCopy"><i data-lucide="copy"></i>Copy</button><button class="btn primary" id="briefDownload"><i data-lucide="download"></i>Download .md</button></div>
+</dialog>
+
+<footer>SkyLens · Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 · Category 1 (VAL/GC) · Schematic maps are original artwork.</footer>
+<script src="vendor/lucide.min.js"></script>
+<script src="engine.js"></script>
+<script src="data.js"></script>
+<!-- Generated aggregate statistics (tools/build_aggregates.py). When absent,
+     the adapter keeps the labelled synthetic demo dataset. -->
+<script src="data/aggregates-part-1.js"></script>
+<script src="data/aggregates-part-2.js"></script>
+<script src="data/aggregates-part-3.js"></script>
+<script src="data/aggregates-part-4.js"></script>
+<script src="data/aggregates-part-5.js"></script>
+<script src="data/aggregates-part-6.js"></script>
+<script src="data/aggregates-part-7.js"></script>
+<script src="data/aggregates.js"></script>
+<script src="adapter.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
