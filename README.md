@@ -72,7 +72,8 @@ Status (2026-12-16): the pipeline has run over the full real GRID starter
 checkout — 857 series scanned, 176 teams, 13 maps, 1,336,499 ability casts
 and 8,187 Operator kills binned (join rate 99.5%; exclusions counted in
 `totals.excluded`, incl. 62,351 events from `session_valid: false` games).
-The shipped `data/aggregates.js` (4.8 MB) prunes bins with count < 3
+The shipped aggregates payload (4.8 MB, split across `data/aggregates-part-*.js`
+and reassembled by the `data/aggregates.js` loader) prunes bins with count < 3
 (95,258 bins / 524,840 events kept; pruned counts reported in `totals`), so
 tendency shares are computed over the kept bins while `slices` retain true
 totals. The unpruned `data/aggregates.json` (178 MB) stays local-only
